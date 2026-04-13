@@ -1,25 +1,55 @@
-# README
+# Task Service
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Descripción
 
-Things you may want to cover:
+Servicio encargado de la creación y consulta de tareas.
 
-* Ruby version
+## Tecnologías utilizadas
 
-* System dependencies
+-   Ruby on Rails
+-   SQL Server
+-   gRPC
 
-* Configuration
+## Arquitectura
 
-* Database creation
+Este servicio forma parte de una arquitectura de microservicios. Se
+comunica con otros servicios mediante HTTP (REST) y gRPC según el caso,
+y se encuentra desacoplado del resto de componentes.
 
-* Database initialization
+## Despliegue
 
-* How to run the test suite
+### Requisitos
 
-* Services (job queues, cache servers, search engines, etc.)
+-   Docker instalado
+-   Red Docker creada:
 
-* Deployment instructions
+``` bash
+docker network create micro_net
+```
 
-* ...
-# task_service
+### Construcción de la imagen
+
+``` bash
+docker build -t task_service .
+```
+
+### Ejecución del contenedor
+
+``` bash
+docker run -d --name task_service --network micro_net -p 3001:3000 -p 50052:50052 task_service
+```
+
+## Endpoints
+
+-   POST /tasks
+-   GET /tasks
+
+## Ejemplos de uso
+
+``` bash
+curl -X POST http://localhost:4001/tasks -H "Content-Type: application/json" -d '{"title":"Test","description":"Demo","user_id":1}'
+```
+
+## Flujo dentro del sistema
+
+Valida la existencia del usuario mediante gRPC antes de crear una tarea.
